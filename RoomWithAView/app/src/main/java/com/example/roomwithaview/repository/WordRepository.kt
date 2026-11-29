@@ -14,4 +14,8 @@ class WordRepository(private val wordDAO: WordDAO) {
     suspend fun insert(word: Word) {
         wordDAO.insert(word)
     }
+    // si no entendi mal esto pedidria al DAO que borre una palabra
+    suspend fun delete(word: Word) {
+        wordDAO.delete(word)
+    }
 }

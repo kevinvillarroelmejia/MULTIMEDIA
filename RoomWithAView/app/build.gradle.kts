@@ -43,7 +43,6 @@ dependencies {
     implementation(libs.material)
     // Room
     val room_version = "3.0.3"
-    implementation("andoidx.room3:room3-runtime:$room_version")
     ksp("androidx.room3:room3-compiler:$room_version")
 
 

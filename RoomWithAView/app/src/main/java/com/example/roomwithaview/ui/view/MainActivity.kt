@@ -7,20 +7,19 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.roomwithaview.R
 import com.example.roomwithaview.domain.Word
 import com.example.roomwithaview.ui.WordsApplication
+import com.example.roomwithaview.ui.view.adapters.OnWordClickListener
 import com.example.roomwithaview.ui.view.adapters.WordListAdapter
 import com.example.roomwithaview.ui.viewmodel.WordViewModel
 import com.example.roomwithaview.ui.viewmodel.WordViewModelFactory
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), OnWordClickListener {
 
     private val newWordActivityRequestCode = 1
 
@@ -28,13 +27,14 @@ class MainActivity : AppCompatActivity() {
         WordViewModelFactory((application as WordsApplication).repository)
     }
 
+    // esto prepara la lista y el boton de para añadir
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerview)
-        val adapter = WordListAdapter()
+        val adapter = WordListAdapter(this)
         recyclerView.adapter = adapter
         recyclerView.layoutManager = LinearLayoutManager(this)
 
@@ -49,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Recoge la palabra nueva y la guarda
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -63,5 +64,10 @@ class MainActivity : AppCompatActivity() {
                 R.string.empty_not_saved,
                 Toast.LENGTH_LONG).show()
         }
+    }
+
+    // para que borre la palabra cuando se pulse
+    override fun onWordClick(word: Word) {
+        wordViewModel.delete(word)
     }
 }
