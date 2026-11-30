@@ -23,7 +23,7 @@ class WordListAdapter(private val listener: OnWordClickListener) :
         return WordViewHolder.create(parent)
     }
 
-    // Pinta la palabra y avisa cuando se pulsa su fila
+    // esto pinta la palabra y avisa cuando se pulsa su fila
     override fun onBindViewHolder(holder: WordViewHolder, position: Int) {
         val current = getItem(position)
         holder.bind(current.word)
