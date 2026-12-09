@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">GestorContactos</string>
+    <string name="anadir_contacto">Añadir contacto</string>
+
+    <string name="nuevo_contacto">Nuevo contacto</string>
+    <string name="nombre">Nombre</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="empresa">Empresa (opcional)</string>
+    <string name="notas">Notas (opcional)</string>
+    <string name="telefonos">Teléfonos</string>
+    <string name="correos">Correos electrónicos</string>
+    <string name="direcciones">Direcciones</string>
+    <string name="anadir_telefono">Añadir teléfono</string>
+    <string name="anadir_correo">Añadir correo</string>
+    <string name="anadir_direccion">Añadir dirección</string>
+    <string name="numero">Número</string>
+    <string name="correo_electronico">Correo electrónico</string>
+    <string name="calle">Calle / vía</string>
+    <string name="ciudad">Ciudad</string>
+    <string name="codigo_postal">Código postal</string>
+    <string name="etiqueta">Etiqueta (Móvil, Trabajo, Casa...)</string>
+    <string name="quitar">Quitar</string>
+    <string name="guardar">Guardar</string>
+    <string name="nombre_obligatorio">El nombre es obligatorio</string>
+
+    <string name="sin_datos">Sin datos</string>
+    <string name="prefijo_empresa">Empresa: </string>
+    <string name="prefijo_notas">Notas: </string>
+    <string name="detalle_contacto">Detalle del contacto</string>
+
+    <string name="editar">Editar</string>
+
+    <string name="borrar">Borrar</string>
+    <string name="titulo_borrar_contacto">Borrar contacto</string>
+    <string name="mensaje_borrar_contacto">¿Seguro que quieres borrar este contacto? Se borrarán también sus teléfonos, correos y direcciones.</string>
+    <string name="cancelar">Cancelar</string>
+
+
 </resources>
