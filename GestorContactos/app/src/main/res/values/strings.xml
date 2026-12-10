@@ -35,5 +35,10 @@
     <string name="mensaje_borrar_contacto">¿Seguro que quieres borrar este contacto? Se borrarán también sus teléfonos, correos y direcciones.</string>
     <string name="cancelar">Cancelar</string>
 
+    <string name="llamar">Llamar</string>
+    <string name="enviar_correo">Enviar correo</string>
+    <string name="ver_en_mapa">Ver en el mapa</string>
+    <string name="sin_aplicacion">No hay ninguna aplicación para esta acción</string>
+
 
 </resources>
