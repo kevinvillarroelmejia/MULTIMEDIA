@@ -11,6 +11,7 @@ import com.example.gestorcontactos.adaptador.AdaptadorContactos
 import com.example.gestorcontactos.adaptador.OyenteContacto
 import com.example.gestorcontactos.databinding.ActivityMainBinding
 import com.example.gestorcontactos.dominio.ContactoConDatos
+import com.example.gestorcontactos.utilidades.AjusteBordes
 import com.example.gestorcontactos.viewmodel.FabricaViewModelContactos
 import com.example.gestorcontactos.viewmodel.ViewModelContactos
 
@@ -24,6 +25,7 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        AjusteBordes.aplicar(this)
 
         val repositorio = (application as AplicacionGestor).repositorio
         val fabrica = FabricaViewModelContactos(repositorio)
