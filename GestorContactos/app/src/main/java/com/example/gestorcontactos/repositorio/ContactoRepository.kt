@@ -7,12 +7,14 @@ import com.example.gestorcontactos.dominio.ContactoConDatos
 import com.example.gestorcontactos.dominio.Correo
 import com.example.gestorcontactos.dominio.Direccion
 import com.example.gestorcontactos.dominio.Telefono
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class RepositorioContactos(private val dao: ContactoDAO) {
 
-    private val ejecutor: ExecutorService = Executors.newSingleThreadExecutor()
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val todos: LiveData<List<ContactoConDatos>> = dao.obtenerTodos()
 
@@ -21,43 +23,34 @@ class RepositorioContactos(private val dao: ContactoDAO) {
         return dao.obtenerPorId(id)
     }
 
-    // Guarda un contacto nuevo con sus datos en segundo plano
+    // Guarda un contacto nuevo con sus datos en una corrutina
     fun insertar(
         contacto: Contacto,
         telefonos: List<Telefono>,
         correos: List<Correo>,
         direcciones: List<Direccion>
     ) {
-        ejecutor.execute(object : Runnable {
-            // Ejecuta el guardado en el hilo del ejecutor
-            override fun run() {
-                dao.insertarCompleto(contacto, telefonos, correos, direcciones)
-            }
-        })
+        ambito.launch {
+            dao.insertarCompleto(contacto, telefonos, correos, direcciones)
+        }
     }
 
-    // Actualiza un contacto y sus datos en segundo plano
+    // Actualiza un contacto y sus datos en una corrutina
     fun actualizar(
         contacto: Contacto,
         telefonos: List<Telefono>,
         correos: List<Correo>,
         direcciones: List<Direccion>
     ) {
-        ejecutor.execute(object : Runnable {
-            // Ejecuta la actualizacion en el hilo del ejecutor
-            override fun run() {
-                dao.actualizarCompleto(contacto, telefonos, correos, direcciones)
-            }
-        })
+        ambito.launch {
+            dao.actualizarCompleto(contacto, telefonos, correos, direcciones)
+        }
     }
 
-    // Borra un contacto y sus datos en segundo plano
+    // Borra un contacto y sus datos en una corrutina
     fun borrar(contacto: Contacto) {
-        ejecutor.execute(object : Runnable {
-            // Ejecuta el borrado en el hilo del ejecutor
-            override fun run() {
-                dao.borrarContacto(contacto)
-            }
-        })
+        ambito.launch {
+            dao.borrarContacto(contacto)
+        }
     }
 }

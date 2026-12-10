@@ -40,5 +40,8 @@
     <string name="ver_en_mapa">Ver en el mapa</string>
     <string name="sin_aplicacion">No hay ninguna aplicación para esta acción</string>
 
+    <string name="buscar_contacto">Buscar contacto</string>
+
+    <string name="modo_oscuro">Modo oscuro</string>
 
 </resources>

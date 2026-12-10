@@ -28,43 +28,43 @@ abstract class ContactoDAO {
 
     // Inserta un contacto y devuelve el id que le ha dado Room
     @Insert
-    abstract fun insertarContacto(contacto: Contacto): Long
+    abstract suspend fun insertarContacto(contacto: Contacto): Long
 
     // Inserta una lista de telefonos
     @Insert
-    abstract fun insertarTelefonos(telefonos: List<Telefono>)
+    abstract suspend fun insertarTelefonos(telefonos: List<Telefono>)
 
     // Inserta una lista de correos
     @Insert
-    abstract fun insertarCorreos(correos: List<Correo>)
+    abstract suspend fun insertarCorreos(correos: List<Correo>)
 
     // Inserta una lista de direcciones
     @Insert
-    abstract fun insertarDirecciones(direcciones: List<Direccion>)
+    abstract suspend fun insertarDirecciones(direcciones: List<Direccion>)
 
     // Actualiza los datos basicos de un contacto
     @Update
-    abstract fun actualizarContacto(contacto: Contacto)
+    abstract suspend fun actualizarContacto(contacto: Contacto)
 
     // Borra un contacto y, por CASCADE, todos sus datos
     @Delete
-    abstract fun borrarContacto(contacto: Contacto)
+    abstract suspend fun borrarContacto(contacto: Contacto)
 
     // Borra todos los telefonos de un contacto
     @Query("DELETE FROM telefonos WHERE contactoId = :contactoId")
-    abstract fun borrarTelefonos(contactoId: Long)
+    abstract suspend fun borrarTelefonos(contactoId: Long)
 
     // Borra todos los correos de un contacto
     @Query("DELETE FROM correos WHERE contactoId = :contactoId")
-    abstract fun borrarCorreos(contactoId: Long)
+    abstract suspend fun borrarCorreos(contactoId: Long)
 
     // Borra todas las direcciones de un contacto
     @Query("DELETE FROM direcciones WHERE contactoId = :contactoId")
-    abstract fun borrarDirecciones(contactoId: Long)
+    abstract suspend fun borrarDirecciones(contactoId: Long)
 
     // Guarda un contacto nuevo con sus telefonos, correos y direcciones de una vez
     @Transaction
-    open fun insertarCompleto(
+    open suspend fun insertarCompleto(
         contacto: Contacto,
         telefonos: List<Telefono>,
         correos: List<Correo>,
@@ -76,7 +76,7 @@ abstract class ContactoDAO {
 
     // Actualiza un contacto y sustituye todos sus telefonos, correos y direcciones
     @Transaction
-    open fun actualizarCompleto(
+    open suspend fun actualizarCompleto(
         contacto: Contacto,
         telefonos: List<Telefono>,
         correos: List<Correo>,
@@ -90,7 +90,7 @@ abstract class ContactoDAO {
     }
 
     // Asigna el id del contacto a cada telefono, correo y direccion y los inserta
-    open fun guardarHijos(
+    suspend fun guardarHijos(
         contactoId: Long,
         telefonos: List<Telefono>,
         correos: List<Correo>,

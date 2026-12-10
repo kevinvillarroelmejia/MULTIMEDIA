@@ -1,9 +1,12 @@
 package com.example.gestorcontactos
 
+import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
@@ -23,6 +26,7 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var viewModel: ViewModelContactos
     private var idContacto: Long = -1
     private var contactoActual: Contacto? = null
+    private var datosActuales: ContactoConDatos? = null
 
     companion object {
         const val EXTRA_ID_CONTACTO = "id_contacto"
@@ -50,13 +54,22 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
 
         binding.btnEditar.setOnClickListener(this)
         binding.btnBorrar.setOnClickListener(this)
+
+        binding.btnLlamar.setOnClickListener(this)
+        binding.btnEnviarCorreo.setOnClickListener(this)
+        binding.btnAbrirMapa.setOnClickListener(this)
     }
 
-    // Decide que hacer segun el boton pulsado: editar o borrar
+    // Decide que hacer segun el boton pulsado: editar, borrar o lanzar una accion
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.btnEditar -> abrirEdicion()
             R.id.btnBorrar -> confirmarBorrado()
+
+            //MEJORA INTENTS IMPLICITOS
+            R.id.btnLlamar -> llamarPrimerTelefono()
+            R.id.btnEnviarCorreo -> escribirPrimerCorreo()
+            R.id.btnAbrirMapa -> abrirPrimeraDireccion()
         }
     }
 
@@ -95,6 +108,7 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
     private fun mostrar(datos: ContactoConDatos) {
         val contacto = datos.contacto
         contactoActual = contacto
+        datosActuales = datos
         binding.tvNombreCompleto.text = contacto.nombre + " " + contacto.apellidos
 
         if (contacto.empresa == null) {
@@ -114,6 +128,8 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
         binding.tvTelefonos.text = textoTelefonos(datos.telefonos)
         binding.tvCorreos.text = textoCorreos(datos.correos)
         binding.tvDirecciones.text = textoDirecciones(datos.direcciones)
+
+        actualizarBotonesAccion(datos)
     }
 
     // Añade la etiqueta delante del dato, o deja solo el dato si no hay etiqueta
@@ -147,5 +163,50 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
             texto.append(conEtiqueta(completa, d.etiqueta)).append("\n")
         }
         return if (lista.isEmpty()) getString(R.string.sin_datos) else texto.toString().trim()
+    }
+
+    // Abre el marcador del telefono con el primer numero del contacto
+    private fun llamarPrimerTelefono() {
+        val datos = datosActuales
+        if (datos != null && datos.telefonos.isNotEmpty()) {
+            val intento = Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + datos.telefonos[0].numero))
+            lanzarIntento(intento)
+        }
+    }
+
+    // Abre la app de correo con el primer correo del contacto como destinatario
+    private fun escribirPrimerCorreo() {
+        val datos = datosActuales
+        if (datos != null && datos.correos.isNotEmpty()) {
+            val intento = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + datos.correos[0].direccion))
+            lanzarIntento(intento)
+        }
+    }
+
+    // Abre el mapa buscando la primera direccion del contacto
+    private fun abrirPrimeraDireccion() {
+        val datos = datosActuales
+        if (datos != null && datos.direcciones.isNotEmpty()) {
+            val direccion = datos.direcciones[0]
+            val texto = direccion.calle + ", " + direccion.codigoPostal + " " + direccion.ciudad
+            val intento = Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(texto)))
+            lanzarIntento(intento)
+        }
+    }
+
+    // Lanza el intent y avisa con un mensaje si no hay ninguna app que lo atienda
+    private fun lanzarIntento(intento: Intent) {
+        try {
+            startActivity(intento)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.sin_aplicacion, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // Oculta los botones de accion cuando el contacto no tiene ese dato
+    private fun actualizarBotonesAccion(datos: ContactoConDatos) {
+        binding.btnLlamar.visibility = if (datos.telefonos.isEmpty()) View.GONE else View.VISIBLE
+        binding.btnEnviarCorreo.visibility = if (datos.correos.isEmpty()) View.GONE else View.VISIBLE
+        binding.btnAbrirMapa.visibility = if (datos.direcciones.isEmpty()) View.GONE else View.VISIBLE
     }
 }
