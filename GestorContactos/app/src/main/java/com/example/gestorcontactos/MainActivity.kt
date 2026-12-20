@@ -23,6 +23,8 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
     private lateinit var binding: ActivityMainBinding
     private lateinit var viewModel: ViewModelContactos
     private lateinit var adaptador: AdaptadorContactos
+
+    //============= MEJORA 2============
     private var listaCompleta: List<ContactoConDatos> = emptyList()
 
     // Prepara la lista, el buscador y el boton de nuevo contacto
@@ -30,7 +32,6 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        // Aqui va tu linea de AjusteBordes si la tenias (dejala tal cual)
 
         val repositorio = (application as AplicacionGestor).repositorio
         val fabrica = FabricaViewModelContactos(repositorio)
@@ -40,6 +41,8 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
         binding.rvContactos.layoutManager = LinearLayoutManager(this)
         binding.rvContactos.adapter = adaptador
 
+
+        //============= MEJORA 2============
         binding.etBuscar.addTextChangedListener(object : TextWatcher {
             // No hace falta hacer nada antes de que cambie el texto
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
@@ -49,7 +52,7 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 filtrar(s.toString())
             }
-
+            //=============
             // No hace falta hacer nada despues de que cambie el texto
             override fun afterTextChanged(s: Editable?) {
             }
@@ -61,6 +64,7 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
                 AjusteTema.cambiar(this@MainActivity, isChecked)
             }
         })
+        //============= MEJORA 2============
 
         viewModel.todos.observe(this, object : Observer<List<ContactoConDatos>> {
             // Guarda la lista completa y la muestra aplicando el filtro actual
@@ -69,6 +73,7 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
                 filtrar(binding.etBuscar.text.toString())
             }
         })
+        //=============
 
         binding.fabNuevoContacto.setOnClickListener(this)
     }
@@ -82,6 +87,8 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
             }
         }
     }
+
+    //============= MEJORA 2===================================================================
 
     // Abre el detalle del contacto pulsado pasandole su id
     override fun alPulsarContacto(contacto: ContactoConDatos) {
@@ -102,4 +109,5 @@ class MainActivity : AppCompatActivity(), OyenteContacto, View.OnClickListener {
         }
         adaptador.submitList(resultado)
     }
+    //=============
 }

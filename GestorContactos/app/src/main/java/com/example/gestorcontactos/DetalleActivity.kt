@@ -55,9 +55,11 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
         binding.btnEditar.setOnClickListener(this)
         binding.btnBorrar.setOnClickListener(this)
 
+        //======== MEJORA 1 ========
         binding.btnLlamar.setOnClickListener(this)
         binding.btnEnviarCorreo.setOnClickListener(this)
         binding.btnAbrirMapa.setOnClickListener(this)
+        //=============
     }
 
     // Decide que hacer segun el boton pulsado: editar, borrar o lanzar una accion
@@ -66,10 +68,11 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
             R.id.btnEditar -> abrirEdicion()
             R.id.btnBorrar -> confirmarBorrado()
 
-            //MEJORA INTENTS IMPLICITOS
+            //======== MEJORA 1 ========
             R.id.btnLlamar -> llamarPrimerTelefono()
             R.id.btnEnviarCorreo -> escribirPrimerCorreo()
             R.id.btnAbrirMapa -> abrirPrimeraDireccion()
+            //=============
         }
     }
 
@@ -165,6 +168,7 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
         return if (lista.isEmpty()) getString(R.string.sin_datos) else texto.toString().trim()
     }
 
+    //============= Mejoas 1 =============
     // Abre el marcador del telefono con el primer numero del contacto
     private fun llamarPrimerTelefono() {
         val datos = datosActuales
@@ -193,7 +197,6 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
             lanzarIntento(intento)
         }
     }
-
     // Lanza el intent y avisa con un mensaje si no hay ninguna app que lo atienda
     private fun lanzarIntento(intento: Intent) {
         try {
@@ -202,6 +205,7 @@ class DetalleActivity : AppCompatActivity(), View.OnClickListener {
             Toast.makeText(this, R.string.sin_aplicacion, Toast.LENGTH_SHORT).show()
         }
     }
+    //=============
 
     // Oculta los botones de accion cuando el contacto no tiene ese dato
     private fun actualizarBotonesAccion(datos: ContactoConDatos) {
