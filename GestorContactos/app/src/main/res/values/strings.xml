@@ -37,6 +37,7 @@
 
     <string name="llamar">Llamar</string>
     <string name="enviar_correo">Enviar correo</string>
+    <string name="correo_no_valido">Correo no válido</string>
     <string name="ver_en_mapa">Ver en el mapa</string>
     <string name="sin_aplicacion">No hay ninguna aplicación para esta acción</string>
 

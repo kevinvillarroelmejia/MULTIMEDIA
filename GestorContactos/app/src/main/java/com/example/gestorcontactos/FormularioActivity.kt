@@ -1,6 +1,7 @@
 package com.example.gestorcontactos
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
@@ -184,12 +185,26 @@ class FormularioActivity : AppCompatActivity(), View.OnClickListener {
         return lista
     }
 
+
+    private fun correosValidos(): Boolean {
+        var validos = true
+        for (i in 0 until binding.llCorreos.childCount) {
+            val fila = FilaCorreoBinding.bind(binding.llCorreos.getChildAt(i))
+            val direccion = fila.etDireccionCorreo.text.toString().trim()
+            if (direccion.isNotEmpty() && !Patterns.EMAIL_ADDRESS.matcher(direccion).matches()) {
+                fila.etDireccionCorreo.error = getString(R.string.correo_no_valido)
+                validos = false
+            }
+        }
+        return validos
+    }
     // Comprueba el nombre y guarda el contacto: lo crea si es nuevo o lo actualiza si se edita
+// Comprueba el nombre y los correos y guarda el contacto: lo crea si es nuevo o lo actualiza si se edita
     private fun guardar() {
         val nombre = binding.etNombre.text.toString().trim()
         if (nombre.isEmpty()) {
             binding.etNombre.error = getString(R.string.nombre_obligatorio)
-        } else {
+        } else if (correosValidos()) {
             val esNuevo = idContacto == -1L
             val contacto = Contacto(
                 id = if (esNuevo) 0 else idContacto,
